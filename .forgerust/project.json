@@ -1,0 +1,9 @@
+{
+  "id": 8091,
+  "name": "webshop UI",
+  "slug": "uiuxw-webshop",
+  "root_path": "/home/data/sites/rust-programs/shop.dev/frontend",
+  "git_repository_url": "https://github.com/tienlavan77/uxui-webshop.git",
+  "description": "he thong UI/UX cho cac trang web ban hang",
+  "language": "rust, javascript, css, html"
+}
