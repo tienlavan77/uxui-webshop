@@ -71,16 +71,12 @@ pub fn preflight(root: &Path, version: &str) -> Result<Publication, Box<dyn Erro
         &[
             "api",
             "--paginate",
-            "--slurp",
+            "--jq",
+            ".[].tag_name",
             &format!("repos/{REPOSITORY}/releases?per_page=100"),
         ],
     )?;
-    let pages: Vec<Vec<serde_json::Value>> = serde_json::from_str(&releases)?;
-    if pages
-        .iter()
-        .flatten()
-        .any(|release| release["tag_name"].as_str() == Some(version))
-    {
+    if releases.lines().any(|tag| tag.trim() == version) {
         return Err("GitHub release already exists".into());
     }
     Ok(Publication { head, branch })
