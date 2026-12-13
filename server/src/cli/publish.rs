@@ -22,8 +22,11 @@ fn output(root: &Path, program: &str, args: &[&str]) -> Result<String, Box<dyn E
         .current_dir(root)
         .output()?;
     if !result.status.success() {
+        let stderr = String::from_utf8_lossy(&result.stderr).trim().to_owned();
+        let stdout = String::from_utf8_lossy(&result.stdout).trim().to_owned();
         return Err(format!(
-            "{program} failed during release preflight; check authentication and repository access"
+            "{program} failed during release preflight ({}): {} {}",
+            result.status, stderr, stdout
         )
         .into());
     }
