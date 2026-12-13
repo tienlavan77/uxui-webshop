@@ -1,6 +1,15 @@
 //! GitHub publication: validate immutable source, atomically push Git refs and publish draft assets.
 use super::*;
 const REPOSITORY: &str = "tienlavan77/uxui-webshop";
+
+/// Accept HTTPS, normal SSH and configured GitHub SSH aliases for the exact repository.
+fn is_webshop_origin(remote: &str) -> bool {
+    let normalized = remote.trim().trim_end_matches('/').trim_end_matches(".git");
+    let repository = "tienlavan77/uxui-webshop";
+    normalized == format!("https://github.com/{repository}")
+        || normalized == format!("git@github.com:{repository}")
+        || normalized == format!("git@github.com-tienlavan77:{repository}")
+}
 pub struct Publication {
     head: String,
     branch: String,
@@ -35,12 +44,7 @@ pub fn preflight(root: &Path, version: &str) -> Result<Publication, Box<dyn Erro
     let branch = output(root, "git", &["symbolic-ref", "--short", "HEAD"])?;
     let head = output(root, "git", &["rev-parse", "HEAD"])?;
     let remote = output(root, "git", &["remote", "get-url", "origin"])?;
-    if ![
-        "git@github.com:tienlavan77/uxui-webshop.git",
-        "https://github.com/tienlavan77/uxui-webshop.git",
-    ]
-    .contains(&remote.as_str())
-    {
+    if !is_webshop_origin(&remote) {
         return Err("origin is not the webshop UI repository".into());
     }
     output(root, "gh", &["auth", "status"])?;
