@@ -1,0 +1,54 @@
+/* Admin presentation tokens and component styling, scoped to the admin shell. */
+.admin-app {
+  font-size: 14px;
+}
+
+.dark .admin-app {
+
+}
+.admin-app .admin-nav-link { margin-bottom: 6px; }
+.admin-app .admin-nav-link[aria-current=page] {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 5px 12px rgb(24 109 222 / 18%);
+}
+.admin-app table { min-width: 660px; }
+.admin-app table th { height: 48px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.admin-app table td { padding: 18px 10px; }
+.admin-app table tr { border-color: var(--border); }
+.admin-app table tbody tr:last-child { border: 0; }
+.admin-app table tbody td:first-child { color: var(--primary); font-weight: 300; }
+.admin-app .admin-metric { position: relative; overflow: hidden; }
+.admin-app .admin-metric svg { flex-shrink: 0; }
+.admin-app .admin-topbar { backdrop-filter: blur(12px); }
+@media (prefers-reduced-motion: no-preference) {
+  .admin-app #admin-content > div { animation: admin-enter .2s ease-out; }
+  @keyframes admin-enter { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+.admin-popover { width: 340px; max-width: calc(100vw - 24px); }
+@media (max-width: 639px) {
+  .admin-popover { position: fixed; top: 54px; left: 12px; right: 12px; width: auto; max-height: calc(100dvh - 70px); overflow-y: auto; }
+}
+
+.admin-search-input { height: 36px; width: 230px; padding-left: 40px; box-shadow: none; }
+.admin-sidebar svg { flex-shrink: 0; }
+.admin-workspace { transition: padding-left .2s; }
+@media (min-width: 1024px) {
+  .admin-collapsed .admin-sidebar { width: 80px; }
+  .admin-collapsed .admin-workspace { padding-left: 80px; }
+  .admin-collapsed .admin-nav-label,
+  .admin-collapsed .admin-nav-heading,
+  .admin-collapsed .admin-sidebar-footer,
+  .admin-collapsed .admin-brand a > span:last-child { display: none; }
+  .admin-collapsed .admin-brand { padding-inline: 20px; }
+  .admin-collapsed .admin-nav-link { justify-content: center; padding-inline: 0; }
+  .admin-collapsed nav { padding-top: 20px; }
+}
+@media (max-width: 639px) {
+  .admin-search-input { width: 100%; min-width: 0; padding-left: 32px; }
+  .admin-search { max-width: 150px; }
+  .admin-topbar > div:last-child { gap: 0; }
+  .admin-topbar button { width: 32px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .admin-workspace { transition: none; } }
