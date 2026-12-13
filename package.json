@@ -1,0 +1,25 @@
+{
+  "name": "native-shadcn-ui",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "jsdom": "^31.2.0",
+    "tailwindcss": "^4.1.17",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.15"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1"
+  }
+}
