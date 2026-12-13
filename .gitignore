@@ -44,3 +44,9 @@ target/
 /releases/
 
 /server/target-cli/
+
+# Local agent/tool configuration
+.agents/
+.codex/
+.forgerust/excludes
+.mcp.json
