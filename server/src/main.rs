@@ -44,6 +44,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = Router::new()
         .merge(api)
         .route("/health", get(health))
+        .route("/ready", get(readiness))
         .route_service("/register", ServeFile::new(config.dist.join("index.html")))
         .route_service(
             "/forgot-password",
@@ -63,7 +64,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// Report process health without exposing configuration or credentials.
-async fn health() -> &'static str {
-    "ok"
+/// Report the running build version so an updater cannot mistake a different process for its candidate.
+async fn health() -> axum::Json<serde_json::Value> {
+    axum::Json(serde_json::json!({"status":"ok", "version":env!("SHOPUI_RELEASE_VERSION")}))
+}
+
+/// Check Redis and webshop readiness without exposing infrastructure credentials.
+async fn readiness(
+    axum::extract::State(state): axum::extract::State<AppState>,
+) -> axum::http::StatusCode {
+    let redis: Result<String, _> = redis::cmd("PING")
+        .query_async(&mut state.redis.clone())
+        .await;
+    if redis.is_err() {
+        return axum::http::StatusCode::SERVICE_UNAVAILABLE;
+    }
+    let Ok(url) = state.config.upstream.join("/api/health/ready") else {
+        return axum::http::StatusCode::SERVICE_UNAVAILABLE;
+    };
+    match state.http.get(url).send().await {
+        Ok(response) if response.status().is_success() => axum::http::StatusCode::OK,
+        _ => axum::http::StatusCode::SERVICE_UNAVAILABLE,
+    }
 }

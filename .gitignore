@@ -39,3 +39,8 @@ app/pages/**/*.html
 
 # Rust build output
 target/
+
+# Local release build artifacts
+/releases/
+
+/server/target-cli/

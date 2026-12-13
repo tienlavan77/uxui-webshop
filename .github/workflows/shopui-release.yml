@@ -1,0 +1,46 @@
+# Manual CI publication; tag pushes from shopui --publish do not trigger duplicate releases.
+name: Shopui release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing release tag (for example v0.1.1)
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Validate source
+        run: |
+          npm ci
+          npm run check
+          cargo fmt --manifest-path server/Cargo.toml --check
+          cargo test --locked --manifest-path server/Cargo.toml
+      - name: Build CLI and package release
+        run: |
+          cargo build --locked --release --manifest-path server/Cargo.toml --bin shopui
+          SHOPUI_TEST_BINARY=server/target/release/shopui python3 server/tests/cli_release.py
+          server/target/release/shopui release --version "$RELEASE_VERSION" --package
+          cp server/target/release/shopui releases/shopui-linux-x86_64
+          sha256sum releases/shopui-linux-x86_64 > releases/shopui-linux-x86_64.sha256
+      - name: Publish verified build outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$RELEASE_VERSION" \
+            releases/*.tar.gz releases/*.sha256 releases/shopui-linux-x86_64 \
+            "releases/$RELEASE_VERSION/manifest.json" "releases/$RELEASE_VERSION/manifest.json.sha256" \
+            --verify-tag --generate-notes

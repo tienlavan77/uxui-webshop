@@ -75,3 +75,81 @@ or equivalent service layer. Article template rendering and generated page
 storage are separate plan steps, not part of this auth/proxy implementation.
 Inbox/notification/translation APIs are not documented by webshop and remain
 UI previews. Dashboard metrics remain explicitly marked demonstration data.
+
+## shopui CLI
+
+Build once on the development machine:
+
+```bash
+cargo build --locked --manifest-path server/Cargo.toml --bin shopui
+server/target/debug/shopui --help
+server/target/debug/shopui release --version v0.1.0 --package
+```
+
+This builds Vite and both Rust binaries and writes `releases/v0.1.0/` plus a
+Linux GNU archive and SHA-256 file. Target is the full Rust compiler triple. Initial support is Linux GNU x86_64 or
+native aarch64; GitHub CI publishes x86_64 built on Ubuntu 22.04. No cross-build
+or musl artifacts are claimed. Do not install a different target/ABI.
+
+On the VPS, from the desired installation directory:
+
+```bash
+./shopui-linux-x86_64 install --dir "$PWD" --version v0.1.0
+```
+
+Or install from an already verified local artifact:
+
+```bash
+./shopui install --dir /home/user/shopui --release ./releases/v0.1.0
+```
+
+Install registers `~/.local/bin/shopui`, refusing to replace another
+installation's command. Ensure `~/.local/bin` is in PATH. With `--no-bind`, run `<root>/bin/shopui bind` later. Config is created at `config/ui.env` with
+mode 0600; edit it for the real domain, Redis and upstream before starting.
+
+```bash
+shopui service
+# Run the systemctl --user enable --now command printed by shopui service.
+shopui status
+shopui health
+shopui update
+shopui rollback
+shopui restart
+shopui releases
+```
+
+Updates and rollback require the configured systemd user service; failure to
+restart or become healthy restores the original current link. Enable user
+lingering with your system administrator if the service must survive logout.
+`shopui service` writes only a user unit; it does not elevate privileges.
+Config and data/pages survive updates. The CLI path tracks current/shopui so
+updates also update the installed CLI. Failed candidates remain available for
+inspection; no automatic destructive pruning is performed.
+
+Checksums detect corruption; signing keys are not configured yet. Release
+artifacts are currently trusted through HTTPS and control of the GitHub repo,
+not through an independent publisher signature. GitHub workflow is added but
+has not been run/published by this task. No release is uploaded without a tag.
+
+`/health` now reports the running release version in JSON; `/ready` checks
+Redis and webshop. CLI health requires the expected current version and
+readiness, so an unrelated process on the configured port cannot pass activation.
+
+CLI integration acceptance:
+
+```bash
+python3 server/tests/cli_release.py
+```
+
+
+### Publish GitHub bằng một lệnh
+
+Từ source root, sau khi commit mọi thay đổi:
+
+```bash
+shopui release --version v0.1.1 --publish
+```
+
+CLI yêu cầu working tree sạch, remote đúng repository và `gh auth status`; nó
+tạo tag, push branch/tag atomic, tạo GitHub Release và upload artifact. Không tự
+commit hoặc force push. Nếu chỉ muốn build local dùng `--package` (không publish).
