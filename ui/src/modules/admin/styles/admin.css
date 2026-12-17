@@ -6,20 +6,23 @@
 .dark .admin-app {
 
 }
-.admin-app .admin-nav-link { margin-bottom: 6px; }
+.admin-app .admin-nav-link { margin-bottom: 4px; }
 .admin-app .admin-nav-link[aria-current=page] {
   background: var(--primary);
-  color: #fff;
-  box-shadow: 0 5px 12px rgb(24 109 222 / 18%);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
 }
 .admin-app table { min-width: 660px; }
 .admin-app table th { height: 48px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
 .admin-app table td { padding: 18px 10px; }
 .admin-app table tr { border-color: var(--border); }
 .admin-app table tbody tr:last-child { border: 0; }
-.admin-app table tbody td:first-child { color: var(--primary); font-weight: 300; }
+.admin-app table tbody td:first-child { color: var(--primary); font-weight: 400; }
+.dark .admin-app table tbody td:first-child { font-weight: 300; }
 .admin-app .admin-metric { position: relative; overflow: hidden; }
 .admin-app .admin-metric svg { flex-shrink: 0; }
+.admin-app button > svg { display: block; width: 1rem; height: 1rem; flex-shrink: 0; color: currentColor; }
+.admin-app .relative > button[aria-label="Tìm kiếm"] { z-index: 1; }
 .admin-app .admin-topbar { backdrop-filter: blur(12px); }
 @media (prefers-reduced-motion: no-preference) {
   .admin-app #admin-content > div { animation: admin-enter .2s ease-out; }
@@ -31,12 +34,13 @@
   .admin-popover { position: fixed; top: 54px; left: 12px; right: 12px; width: auto; max-height: calc(100dvh - 70px); overflow-y: auto; }
 }
 
-.admin-search-input { height: 36px; width: 230px; padding-left: 40px; box-shadow: none; }
+.admin-search-input { height: 36px; width: 230px; padding-left: 40px; }
 .admin-sidebar svg { flex-shrink: 0; }
 .admin-workspace { transition: padding-left .2s; }
+.admin-header-title { letter-spacing: .01em; }
 @media (min-width: 1024px) {
-  .admin-collapsed .admin-sidebar { width: 80px; }
-  .admin-collapsed .admin-workspace { padding-left: 80px; }
+  .admin-collapsed .admin-sidebar { width: 64px; }
+  .admin-collapsed .admin-workspace { padding-left: 64px; }
   .admin-collapsed .admin-nav-label,
   .admin-collapsed .admin-nav-heading,
   .admin-collapsed .admin-sidebar-footer,
@@ -52,3 +56,48 @@
   .admin-topbar button { width: 32px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .admin-workspace { transition: none; } }
+
+.admin-header-logo { width: 148px; flex-shrink: 0; }
+.admin-header-logo > span:first-child { height: 30px; width: 30px; }
+.admin-topbar { width: 100%; }
+.admin-sidebar { top: 56px; }
+@media (max-width: 639px) { .admin-header-logo { display: none; } }
+
+/* Sidebar owns its scroll area below the full-width header. */
+.admin-sidebar {
+  height: calc(100dvh - 56px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.admin-sidebar::-webkit-scrollbar { width: 6px; }
+.admin-sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.admin-sidebar nav { flex: 1 1 auto; }
+.admin-sidebar-footer { margin-top: 24px; }
+
+.admin-app #admin-content { scroll-margin-top: 72px; }
+.admin-app #admin-content > div:first-child { padding-top: 4px; }
+.admin-app dialog[open] { position: fixed; inset: 0; z-index: 80; width: min(56rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; }
+.admin-app dialog[open]::backdrop { background: rgb(15 23 42 / 48%); }
+.admin-app dialog.order-detail-dialog[open] { width: min(72rem, calc(100vw - 2rem)); max-width: min(72rem, calc(100vw - 2rem)); }
+.admin-app dialog.order-detail-dialog table { min-width: 100%; }
+.admin-app dialog.order-detail-dialog table tbody td:first-child { color: var(--card-foreground); }
+
+/* Compact settings: a label and its control share one row on wider screens. */
+.admin-app .shop-settings-page .shop-setting-row { display: grid; gap: 8px; }
+@media (min-width: 640px) {
+  .admin-app .shop-settings-page .shop-setting-row { grid-template-columns: 200px minmax(0, 1fr); align-items: start; }
+  .admin-app .shop-settings-page .shop-setting-row > label { padding-top: 10px; }
+  .admin-app .shop-settings-page .shop-setting-row > :not(label) { grid-column: 2; margin-top: 0; }
+}
+.admin-app .shop-settings-page h2 { position: relative; }
+.admin-app .shop-settings-page h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -21px;
+  width: 2px;
+  background: var(--primary);
+}

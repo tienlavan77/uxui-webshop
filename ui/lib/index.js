@@ -40,4 +40,6 @@ export {
   createFormField,
   createDataTable,
   createSidebar,
+  createPagination,
+  createSearch,
 } from "./components/index.js";

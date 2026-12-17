@@ -46,6 +46,7 @@ target/
 /server/target-cli/
 
 # Local agent/tool configuration
+.forgerust/
 .agents/
 .codex/
 .forgerust/excludes

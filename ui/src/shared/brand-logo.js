@@ -11,7 +11,7 @@ export function createBrandLogo({ href = "/", className = "" } = {}) {
     attributes: { href, "aria-label": "Webshop - Trang chủ" },
     children: [
       createElement("span", {
-        className: "inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-light text-primary-foreground",
+        className: "inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary text-sm font-light text-primary-foreground",
         text: "W",
         attributes: { "aria-hidden": "true" },
       }),

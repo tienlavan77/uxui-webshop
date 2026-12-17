@@ -8,7 +8,7 @@ function contentOptions(children) {
 
 export function createCard({ children, className = "", as = "div" } = {}) {
   return createElement(as, {
-    className: ["rounded-xl border border-border bg-card text-card-foreground shadow-card", className].filter(Boolean).join(" "),
+    className: ["rounded-md border border-border bg-card text-card-foreground", className].filter(Boolean).join(" "),
     children,
   });
 }

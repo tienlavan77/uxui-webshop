@@ -26,7 +26,7 @@ export function createInput(options = {}) {
   const scope = createCleanupScope();
   const element = createElement("input", {
     className: [
-      "flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+      "flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
       invalid ? "border-destructive" : "",
       className,
     ].filter(Boolean).join(" "),

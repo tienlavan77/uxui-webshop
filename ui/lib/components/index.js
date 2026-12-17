@@ -18,3 +18,5 @@ export { createToast, createToastManager } from "./toast/toast.js";
 export { createForm, createFormField } from "./form/form.js";
 export { createDataTable } from "./data-table/data-table.js";
 export { createSidebar } from "./sidebar/sidebar.js";
+export { createPagination } from "./pagination/pagination.js";
+export { createSearch } from "./search/search.js";

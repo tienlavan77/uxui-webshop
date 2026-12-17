@@ -1,3 +1,4 @@
+import { sizeAdminColumns } from "./components/table-columns.js";
 /** Dashboard composition with clearly marked demonstration data. */
 import { createBadge, createCard, createDataTable, createElement } from "@lib";
 import { createStatCard } from "./components/stat-card.js";
@@ -6,7 +7,7 @@ import { createRevenueChart } from "./components/revenue-chart.js";
 export function createDashboardPage() {
   const table = createDataTable({
     ariaLabel: "Đơn hàng minh họa",
-    columns: [
+    columns: sizeAdminColumns([
       { id: "id", header: "Đơn hàng" }, { id: "customer", header: "Khách hàng", cell: ({ value }) => createElement("div", {
         className: "flex items-center gap-3",
         children: [
@@ -16,7 +17,7 @@ export function createDashboardPage() {
       }) },
       { id: "product", header: "Sản phẩm" }, { id: "total", header: "Tổng tiền" },
       { id: "status", header: "Trạng thái", cell: ({ row }) => createBadge({ children: row.status, variant: row.status === "Hoàn tất" ? "success" : "secondary" }) },
-    ],
+    ]),
     data: [
       { id: "#WS-1024", customer: "Nguyễn Minh Anh", product: "Túi Everyday", total: "890.000 ₫", status: "Hoàn tất" },
       { id: "#WS-1023", customer: "Trần Hoàng Nam", product: "Giày Classic", total: "1.250.000 ₫", status: "Đang xử lý" },
@@ -26,7 +27,7 @@ export function createDashboardPage() {
   });
   const page = createElement("div", { className: "space-y-6", children: [
     createElement("div", { className: "flex flex-wrap items-end justify-between gap-3", children: [
-      createElement("div", { children: [createElement("p", { className: "mb-1 text-xs text-muted-foreground", text: "Quản trị / Tổng quan" }), createElement("h1", { className: "text-2xl font-light", text: "Tổng quan cửa hàng" })] }),
+      createElement("div", { children: [createElement("h1", { className: "text-2xl font-medium", text: "Tổng quan cửa hàng" })] }),
       createBadge({ children: "Dữ liệu minh họa · Chưa kết nối API", variant: "outline" }),
     ] }),
     createElement("div", { className: "grid gap-5 sm:grid-cols-2 xl:grid-cols-4", children: [

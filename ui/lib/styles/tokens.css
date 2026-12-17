@@ -28,7 +28,6 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --shadow-card: var(--card-shadow);
 }
 
  :root {
@@ -63,7 +62,6 @@
   --page-x: 1.5rem;
   --page-y: 1.5rem;
   --section-spacing: 1.5rem;
-  --card-shadow: 0 2px 12px rgb(30 45 65 / 3%);
 }
 
 .dark {
@@ -92,5 +90,4 @@
   --border: #303841;
   --input: #303841;
   --ring: #186dde;
-  --card-shadow: 0 2px 12px rgb(0 0 0 / 8%);
 }

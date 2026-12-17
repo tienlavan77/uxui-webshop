@@ -1,6 +1,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { min-width: 320px; min-height: 100%; background: var(--background); color: var(--foreground); }
-body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-family-sans); font-weight: 300; line-height: 1.5; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-family-sans); font-weight: 400; line-height: 1.5; }
+.dark body { font-weight: 300; }
+/* Theme typography policy: light uses regular; dark uses light. */
+.font-light { font-weight: 400; }
+.dark .font-light { font-weight: 300; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }

@@ -20,7 +20,7 @@ it("navigates admin sections without reloading and restores the dashboard on bac
   expect(page.querySelector("h1").textContent).toBe("Tổng quan cửa hàng");
 });
 
-it("collapses desktop sidebar and searches admin sections with keyboard navigation", () => {
+it("collapses the desktop sidebar and shows the current page in the header", () => {
   history.replaceState(null, "", "/admin");
   page = createAdminPage(); document.body.append(page);
   const menu = page.querySelector('[aria-controls="admin-sidebar"]');
@@ -29,10 +29,9 @@ it("collapses desktop sidebar and searches admin sections with keyboard navigati
   expect(menu.getAttribute("aria-expanded")).toBe("false");
   menu.click();
   expect(page.classList.contains("admin-collapsed")).toBe(false);
-  const search = page.querySelector('input[type="search"]');
-  search.value = "san pham";
-  search.dispatchEvent(new Event("input", { bubbles: true }));
-  search.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  expect(page.querySelector('input[type="search"]')).not.toBeNull();
+  page.querySelector('a[href="/admin/products"]').click();
   expect(location.pathname).toBe("/admin/products");
-  expect(page.querySelector("h1").textContent).toBe("Sản phẩm");
+  expect(page.querySelector(".admin-header-title").textContent).toBe("Sản phẩm");
+  expect(page.querySelector("#admin-content h1")).toBeNull();
 });

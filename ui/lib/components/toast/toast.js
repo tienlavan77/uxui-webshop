@@ -5,7 +5,7 @@ import { createCleanupScope } from "../../core/lifecycle.js";
 export function createToast({ title, description, variant = "default", duration = 5000, dismissible = true, onDismiss } = {}) {
   const scope = createCleanupScope();
   const assertive = variant === "destructive";
-  const toast = createElement("article", { className: ["pointer-events-auto w-full max-w-sm rounded-lg border border-border bg-card p-4 text-card-foreground shadow-popover", variant === "success" ? "border-success" : variant === "warning" ? "border-warning" : variant === "destructive" ? "border-destructive" : ""].filter(Boolean).join(" "), attributes: { role: assertive ? "alert" : "status", "aria-live": assertive ? "assertive" : "polite" } });
+  const toast = createElement("article", { className: ["pointer-events-auto w-full max-w-sm rounded-md border border-border bg-card p-4 text-card-foreground", variant === "success" ? "border-success" : variant === "warning" ? "border-warning" : variant === "destructive" ? "border-destructive" : ""].filter(Boolean).join(" "), attributes: { role: assertive ? "alert" : "status", "aria-live": assertive ? "assertive" : "polite" } });
   const content = createElement("div", { className: "pr-6" });
   if (title) content.append(createElement("h3", { className: "font-light", text: title }));
   if (description) content.append(createElement("p", { className: "mt-1 text-sm text-muted-foreground", text: description }));

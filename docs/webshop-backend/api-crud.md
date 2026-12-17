@@ -284,6 +284,8 @@ Các bảng dưới lấy từ inventory đã kiểm tra với source. “Body�
 
 ### Attributes và selections
 
+`product_attributes` là bảng duy nhất cho thuộc tính cha và giá trị con. `parent_id = null` là cha; `parent_id` có giá trị là con. Frontend chỉ dùng CRUD node dưới đây; không dùng các route `/values`.
+
 | Method | Path | Profile | Quyền/xác thực | Body | Query |
 |---|---|---|---|---|---|
 | GET | `/api/admin/attributes` | shop | products.view | — | page: integer, per_page: integer |
@@ -291,11 +293,6 @@ Các bảng dưới lấy từ inventory đã kiểm tra với source. “Body�
 | GET | `/api/admin/attributes/{id}` | shop | products.view | — | — |
 | PUT | `/api/admin/attributes/{id}` | shop | products.update | attributes_Attribute | — |
 | DELETE | `/api/admin/attributes/{id}` | shop | products.update | — | — |
-| GET | `/api/admin/attributes/{id}/values` | shop | products.view | — | page: integer, per_page: integer |
-| POST | `/api/admin/attributes/{id}/values` | shop | products.update | attributes_Child | — |
-| GET | `/api/admin/attributes/{attribute}/values/{id}` | shop | products.view | — | — |
-| PUT | `/api/admin/attributes/{attribute}/values/{id}` | shop | products.update | attributes_Child | — |
-| DELETE | `/api/admin/attributes/{attribute}/values/{id}` | shop | products.update | — | — |
 | GET | `/api/admin/products/{id}/attributes` | shop | products.view | — | — |
 | PUT | `/api/admin/products/{id}/attributes` | shop | products.update | attributes_Assignments | — |
 | GET | `/api/admin/products/{id}/variants/{variant}/attributes` | shop | products.view | — | — |
@@ -408,7 +405,7 @@ Các trường dưới được đối chiếu từ DTO/OpenAPI. “Không bắt
 |---|---|---|
 | `role_key` | string | Có |
 | `name` | string | Có |
-| `description` | string / null | Không |
+| `description` | string | Có; không có mô tả dùng chuỗi rỗng `""` |
 
 ### `attributes_Assignment`
 
@@ -431,23 +428,30 @@ Các trường dưới được đối chiếu từ DTO/OpenAPI. “Không bắt
 
 | Field | Kiểu JSON | Bắt buộc |
 |---|---|---|
-| `code` | string | Có |
+| `parent_id` | string / null | Có; `null` nếu là cha |
+| `code` | string / null | Không; chỉ tương thích dữ liệu cũ |
 | `name` | string | Có |
+| `slug` | string | Có; duy nhất toàn bảng |
+| `description` | string | Có; không có mô tả dùng `""` |
 | `input_type` | string / null | Không |
 | `sort_by` | string / null | Không |
 | `is_public` | boolean / null | Không |
 | `status` | string / null | Không |
 | `scope_product_id` | string / null | Không |
 
-### `attributes_Child`
+`POST /api/admin/attributes` và `PUT /api/admin/attributes/{id}` dùng cùng payload cho cả cha và con. Node cha đặt `parent_id: null`; node con đặt `parent_id` là ID cha. `code` không do frontend gửi.
 
-| Field | Kiểu JSON | Bắt buộc |
-|---|---|---|
-| `name` | string | Có |
-| `slug` | string | Có |
-| `description` | string / null | Không |
-| `sort_order` | integer / null | Không |
-| `status` | string / null | Không |
+Ví dụ cha:
+
+```json
+{"parent_id":null,"name":"Kích thước","slug":"kich-thuoc","description":"","input_type":"select","sort_order":0,"is_public":true,"is_variation":true,"status":"active"}
+```
+
+Ví dụ con:
+
+```json
+{"parent_id":"13","name":"6 x 24 (cm)","slug":"6cm-x-24cm","description":"","sort_order":0,"status":"active"}
+```
 
 ### `attributes_Selection`
 
@@ -760,3 +764,4 @@ curl -i -H "Authorization: Bearer $ACCESS_TOKEN" "$BASE_URL/api/me"
 HTTP acceptance test đầy đủ dùng router thật và MariaDB tạm, có ghi/xóa dữ liệu test. Chỉ chạy bằng socket/UPLOADS_DIR disposable theo `tests/api_crud.rs` và `releases/preflight.py`, không trỏ tới production. Kiểm tra route inventory không thay thế test SQL, ownership, permission, concurrent writes và transaction rollback.
 
 Lần viết tài liệu này chỉ chạy kiểm tra contract và đối chiếu code; không khẳng định đã gọi đủ 172 thao tác trên production.
+

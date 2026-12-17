@@ -14,14 +14,20 @@ font-family: Montserrat, ui-sans-serif, system-ui, sans-serif;
 ```
 
 - Không chọn font khác riêng cho từng component.
-- Trọng lượng mặc định toàn site: `font-weight: 300` (Light).
-- Heading, label, button, navigation và bảng cũng dùng Light mặc định; chỉ
-  dùng `400` hoặc `500` khi cần biểu thị trạng thái, tiêu đề đang chọn hoặc
-  dữ liệu cần nhấn mạnh. Không dùng `600`/`700` tùy tiện.
+- Theme light dùng trọng lượng mặc định `font-weight: 400` (Regular).
+- Theme dark giữ trọng lượng mặc định `font-weight: 300` (Light).
+- Heading, label, button, navigation và bảng kế thừa trọng lượng của theme.
+  Theme light dùng Regular (`400`), theme dark dùng Light (`300`). Chỉ dùng
+  `500` khi cần biểu thị trạng thái, tiêu đề đang chọn hoặc dữ liệu cần nhấn
+  mạnh. Không dùng `600`/`700` tùy tiện.
 
 ```css
 body {
   font-family: Montserrat, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.dark body {
   font-weight: 300;
 }
 ```

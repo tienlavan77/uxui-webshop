@@ -6,7 +6,7 @@ export function createDialog({ title, description, content, children, className 
   const scope = createCleanupScope();
   const titleId = `dialog-title-${Math.random().toString(36).slice(2)}`;
   const descriptionId = `dialog-description-${Math.random().toString(36).slice(2)}`;
-  const dialog = createElement("dialog", { className: ["w-[calc(100%-2rem)] max-w-lg rounded-lg border border-border bg-card p-0 text-card-foreground shadow-popover backdrop:bg-black/50", className].filter(Boolean).join(" "), attributes: { "aria-labelledby": title ? titleId : null, "aria-describedby": description ? descriptionId : null } });
+  const dialog = createElement("dialog", { className: ["w-[calc(100%-2rem)] max-w-lg rounded-md border border-border bg-card p-0 text-card-foreground backdrop:bg-black/50", className].filter(Boolean).join(" "), attributes: { "aria-labelledby": title ? titleId : null, "aria-describedby": description ? descriptionId : null } });
   const shell = createElement("div", { className: "p-6" });
   if (title) shell.append(createElement("h2", { className: "text-lg font-light", attributes: { id: titleId }, text: title }));
   if (description) shell.append(createElement("p", { className: "mt-2 text-sm text-muted-foreground", attributes: { id: descriptionId }, text: description }));

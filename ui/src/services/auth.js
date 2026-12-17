@@ -10,6 +10,9 @@ export async function request(path, { signal, ...options } = {}) {
   if (!response.ok) {
     const error = new Error(response.status === 401 ? "Tài khoản hoặc phiên đăng nhập không hợp lệ." : response.status === 403 ? "Bạn không có quyền truy cập." : response.status === 409 ? "Tài khoản đã tồn tại. Vui lòng chọn tài khoản khác." : response.status === 400 ? "Thông tin chưa hợp lệ. Vui lòng kiểm tra lại." : "Dịch vụ tạm thời không khả dụng. Vui lòng thử lại.");
     error.status = response.status;
+    if (response.headers?.get("content-type")?.includes("application/json")) {
+      try { const body = await response.json(); error.details = body?.error?.errors ?? []; } catch { /* Preserve the HTTP error for malformed responses. */ }
+    }
     throw error;
   }
   if (response.status === 204) return null;

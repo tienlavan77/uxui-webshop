@@ -666,5 +666,13 @@
   [
     "GET",
     "/api/health/ready"
+  ],
+  [
+    "GET",
+    "/api/admin/settings/schema"
+  ],
+  [
+    "PATCH",
+    "/api/admin/settings"
   ]
 ]

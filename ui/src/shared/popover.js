@@ -6,7 +6,7 @@ export function createPopover({ trigger, content, label }) {
   const scope = createCleanupScope();
   const id = `popover-${++sequence}`;
   const panel = createElement("section", {
-    className: "admin-popover absolute right-0 top-full z-40 mt-3 overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-card",
+    className: "admin-popover absolute right-0 top-full z-40 mt-3 overflow-hidden rounded-md border border-border bg-card text-card-foreground",
     attributes: { id, "aria-label": label, hidden: "" }, children: content,
   });
   trigger.setAttribute("aria-expanded", "false");

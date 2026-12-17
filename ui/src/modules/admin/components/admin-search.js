@@ -5,7 +5,7 @@ import { createIcon } from "../../../shared/icon.js";
 export function createAdminSearch({ sections }) {
   const scope = createCleanupScope();
   const input = createInput({ type: "search", ariaLabel: "Tìm mục quản trị", placeholder: "Tìm kiếm…", className: "admin-search-input" });
-  const results = createElement("div", { className: "absolute left-0 top-full z-40 mt-2 w-64 rounded-lg border border-border bg-card p-2 shadow-card", attributes: { hidden: "" } });
+  const results = createElement("div", { className: "absolute left-0 top-full z-40 mt-2 w-64 rounded-md border border-border bg-card p-2", attributes: { hidden: "" } });
   const root = createElement("div", { className: "admin-search relative min-w-0", children: [
     createElement("span", { className: "pointer-events-none absolute left-3 top-2.5 text-muted-foreground", children: createIcon("search") }), input, results,
   ] });
@@ -13,7 +13,8 @@ export function createAdminSearch({ sections }) {
   scope.add(listen(input, "input", () => {
     const query = normalize(input.value.trim());
     results.hidden = !query;
-    const matches = sections.filter(([, label]) => normalize(label).includes(query));
+    const flat = sections.flatMap((section) => section.items ? [[section.items[0][0], section.title, section.items[0][2]], ...section.items] : [[section.href, section.label, section.icon]]);
+    const matches = flat.filter(([, label]) => normalize(label).includes(query));
     results.replaceChildren(...matches.map(([href, label]) => createElement("a", { className: "block rounded-md px-3 py-2 text-sm hover:bg-muted", attributes: { href }, text: label })));
     if (!matches.length) results.append(createElement("p", { className: "px-3 py-2 text-sm text-muted-foreground", text: "Không tìm thấy mục phù hợp." }));
   }));
