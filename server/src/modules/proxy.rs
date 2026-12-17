@@ -137,6 +137,8 @@ mod tests {
     fn confines_proxy_routes() {
         assert!(allowed("GET", "/api/me"));
         assert!(allowed("GET", "/api/admin/products/123"));
+        assert!(allowed("GET", "/api/admin/coupons"));
+        assert!(allowed("PATCH", "/api/admin/coupons/123"));
         assert!(!allowed("GET", "/api/auth/refresh"));
         assert!(!allowed("POST", "/api/auth/login"));
         assert!(!allowed("DELETE", "/api/admin/payments"));

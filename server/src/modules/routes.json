@@ -537,6 +537,26 @@
   ],
   [
     "GET",
+    "/api/admin/coupons"
+  ],
+  [
+    "POST",
+    "/api/admin/coupons"
+  ],
+  [
+    "GET",
+    "/api/admin/coupons/{id}"
+  ],
+  [
+    "PATCH",
+    "/api/admin/coupons/{id}"
+  ],
+  [
+    "DELETE",
+    "/api/admin/coupons/{id}"
+  ],
+  [
+    "GET",
     "/api/admin/orders"
   ],
   [
@@ -674,5 +694,25 @@
   [
     "PATCH",
     "/api/admin/settings"
+  ],
+  [
+    "GET",
+    "/api/admin/coupons"
+  ],
+  [
+    "POST",
+    "/api/admin/coupons"
+  ],
+  [
+    "GET",
+    "/api/admin/coupons/{id}"
+  ],
+  [
+    "PATCH",
+    "/api/admin/coupons/{id}"
+  ],
+  [
+    "DELETE",
+    "/api/admin/coupons/{id}"
   ]
 ]
